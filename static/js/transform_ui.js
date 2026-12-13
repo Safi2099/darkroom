@@ -24,23 +24,26 @@ function callTransformWithReAlloc(state, transformFunc, nWidth, nHeight, args) {
 
 export function runResizeDialog(state, resize) {
     const ratio = state.ctx.canvas.width / state.ctx.canvas.height;
+    if (!Number.isFinite(ratio)) {
+        return;
+    }
+
     const inputDialog = document.getElementById('resize-dialog');
     const widthInput = document.getElementById('resize-width-input');
     const heightText = document.getElementById('resize-height-text');
-    const dialogForm = document.getElementById('resize-form');
     let width;
     let height;
 
     inputDialog.showModal();
 
     widthInput.addEventListener('input', showHeight);
-    dialogForm.addEventListener('submit', onSubmit, { once: true });
+    inputDialog.addEventListener('close', onClose, { once: true });
 
     function showHeight(event) {
         heightText.textContent = Math.round(Number(event.target.value) / ratio);
     }
 
-    function onSubmit() {
+    function onClose() {
         widthInput.removeEventListener('input', showHeight);
 
         width = Number(widthInput.value);
@@ -126,9 +129,9 @@ export function runCropMode(state, crop) {
                 cropRect.height,
                 [cropRect.x, cropRect.y],
             );
-
-            cropModeActive = false;
         }
+
+        cropModeActive = false;
 
         document.body.style.cursor = 'default';
         overlay.remove();
