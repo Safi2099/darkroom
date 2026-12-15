@@ -1,5 +1,5 @@
 EMCC = emcc
-WASM_SRC_DIR = wasm
+WASM_SRC_DIR = src/wasm
 WASM_OUT_DIR = static/wasm
 
 TARGET_JS = $(WASM_OUT_DIR)/wasm.js
