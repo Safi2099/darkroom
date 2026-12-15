@@ -16,3 +16,4 @@ static/wasm/*
 # JS
 node_modules
 static/js/*
+!static/js/.gitkeep
