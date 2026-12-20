@@ -5,6 +5,9 @@ WASM_OUT_DIR = static/wasm
 TARGET_JS = $(WASM_OUT_DIR)/wasm.js
 SRCS = $(wildcard $(WASM_SRC_DIR)/*.c)
 
+# For emcc, so that it finds tsc
+export PATH := $(CURDIR)/node_modules/.bin:$(PATH)
+
 OPT_FLAGS = -O3
 EXPORT_FLAGS = -s EXPORTED_RUNTIME_METHODS=ccall,cwrap,HEAPU8 \
 			   -s EXPORT_ES6=1 \
